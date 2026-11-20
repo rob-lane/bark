@@ -18,8 +18,22 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="mr-0">
+    <header class="fixed inset-x-0 top-0 right-0 border-b">
+      <div class="flex items-center px-5 py-4">
+        <h1 class="text-xl font-bold">Bark</h1>
+        <div class="ml-auto">
+          <% if user_signed_in? %>
+            <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-sm font-medium hover:underline" %>
+          <% else %>
+            <%= link_to "Login", new_user_session_path, class: "text-sm font-medium hover:underline" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
     <main class="container mx-auto mt-28 px-5 flex">
+      <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p>
       <%= yield %>
     </main>
   </body>

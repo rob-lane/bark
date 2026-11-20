@@ -1,0 +1,13 @@
+<%= turbo_stream.append :posts do %>
+  <%= render @posts %>
+<% end %>
+
+<% if @pagy.next.present? %>
+  <%= turbo_stream.replace :pagination do %>
+    <%= turbo_frame_tag :pagination, src: posts_path(page: @pagy.next, format: :turbo_stream), loading: :lazy do %>
+      <p>Loading more posts</p>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.remove :pagination %>
+<% end %>

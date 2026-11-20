@@ -1,9 +1,16 @@
 class PostsController < ApplicationController
+  include Pagy::Method
+
   before_action :set_post, only: %i[ show edit update destroy ]
 
   # GET /posts
   def index
-    @posts = Post.all
+    @pagy, @posts = pagy(:countless, Post.order(:created_at), limit: 10)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   # GET /posts/1

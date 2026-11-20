@@ -9,6 +9,7 @@
         <tr>
           <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Title</th>
           <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Created</th>
+          <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Status</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200">
@@ -19,6 +20,13 @@
             </td>
             <td class="px-4 py-3 text-sm whitespace-nowrap">
               <%= post.created_at.to_fs(:long) %>
+            </td>
+            <td class="px-4 py-3 text-sm whitespace-nowrap">
+              <% if post.published? %>
+                <%= link_to "Retract", admin_post_path(post, post: { published: false }), data: { turbo_method: :patch }, class: "font-medium hover:underline" %>
+              <% else %>
+                <%= link_to "Publish", admin_post_path(post, post: { published: true }), data: { turbo_method: :patch }, class: "font-medium hover:underline" %>
+              <% end %>
             </td>
           </tr>
         <% end %>

@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   namespace :admin do
-    resources :posts, only: %i[index show]
+    resources :posts, only: %i[index show update]
   end
 
   resources :posts

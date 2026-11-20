@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   namespace :admin do
     get "dashboard", to: "base#dashboard", as: :dashboard
-    resources :posts, only: %i[index show update]
+    resources :posts, only: %i[index show edit update]
   end
 
   resources :posts

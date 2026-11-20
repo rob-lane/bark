@@ -1,0 +1,24 @@
+<%= turbo_frame_tag dom_id(@post) do %>
+  <%= form_with model: [:admin, @post], class: "flex flex-col gap-4 w-full" do |form| %>
+    <%= hidden_field_tag :form_update, 1 %>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :title, class: "font-medium" %>
+      <%= form.text_field :title, class: "border rounded px-3 py-2" %>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <%= form.label :body, class: "font-medium" %>
+      <%= form.text_area :body, rows: 6, class: "border rounded px-3 py-2" %>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%= form.check_box :published, class: "h-4 w-4" %>
+      <%= form.label :published, "Published" %>
+    </div>
+
+    <div>
+      <%= form.submit "Update", class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+    </div>
+  <% end %>
+<% end %>

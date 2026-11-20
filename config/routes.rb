@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :posts, only: %i[index show]
+  end
+
   resources :posts
   devise_for :users
   get "home/index"

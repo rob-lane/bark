@@ -1,0 +1,7 @@
+<% content_for :title, @post.title %>
+
+<div class="flex flex-col gap-4 w-full">
+  <h1 class="text-2xl font-bold"><%= @post.title %></h1>
+  <p class="whitespace-pre-wrap"><%= @post.body %></p>
+  <%= link_to "Back to posts", admin_posts_path, class: "text-sm font-medium hover:underline" %>
+</div>

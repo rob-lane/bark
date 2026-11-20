@@ -1,0 +1,28 @@
+<% content_for :title, "Posts" %>
+
+<div class="w-full">
+  <h1 class="text-2xl font-bold mb-5">Posts</h1>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead>
+        <tr>
+          <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Title</th>
+          <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Created</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @posts.each do |post| %>
+          <tr>
+            <td class="px-4 py-3 text-sm">
+              <%= link_to post.title, admin_post_path(post), class: "font-medium hover:underline" %>
+            </td>
+            <td class="px-4 py-3 text-sm whitespace-nowrap">
+              <%= post.created_at.to_fs(:long) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

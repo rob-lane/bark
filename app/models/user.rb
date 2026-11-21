@@ -5,4 +5,6 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :trackable
 
   enum :role, { standard: 0, admin: 1 }, default: :standard
+
+  has_one :user_profile, dependent: :destroy
 end

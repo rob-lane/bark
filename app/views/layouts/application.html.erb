@@ -29,6 +29,11 @@
                 <%= link_to "Dashboard", admin_dashboard_path, class: "text-sm font-medium hover:underline" %>
               </li>
             <% end %>
+            <% if user_signed_in? %>
+              <li>
+                <%= link_to "Profile", user_profile_path, class: "text-sm font-medium hover:underline" %>
+              </li>
+            <% end %>
           </ul>
         </nav>
         <div class="ml-auto">

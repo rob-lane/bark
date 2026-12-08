@@ -1,0 +1,24 @@
+<% content_for :title, @article.subject.presence || "Article #{@article.number}" %>
+
+<div class="w-full max-w-4xl">
+  <p class="mb-4 text-sm">
+    <%= link_to "← Articles in #{@group_name}", nntp_group_articles_path(group_name: @group_name), class: "font-medium hover:underline" %>
+  </p>
+
+  <h1 class="font-bold text-2xl mb-4"><%= @article.subject.presence || "(no subject)" %></h1>
+
+  <dl class="text-sm text-gray-700 space-y-1 mb-6">
+    <div><dt class="inline font-semibold">From: </dt><dd class="inline"><%= @article.from %></dd></div>
+    <div><dt class="inline font-semibold">Date: </dt><dd class="inline"><%= @article.date %></dd></div>
+    <div><dt class="inline font-semibold">Message-ID: </dt><dd class="inline font-mono text-xs"><%= @article.message_id %></dd></div>
+    <div><dt class="inline font-semibold">Article #: </dt><dd class="inline"><%= @article.number %></dd></div>
+  </dl>
+
+  <% if @article.yenc? %>
+    <p class="mb-4 text-sm text-amber-800 bg-amber-50 px-3 py-2 rounded-md">
+      This article appears to use yEnc encoding. Decode with shiny_nntp and <code>RAPID_YENC_LIB</code> if you need the binary payload.
+    </p>
+  <% end %>
+
+  <pre class="text-sm whitespace-pre-wrap break-words bg-gray-50 border border-gray-200 rounded-md p-4 overflow-x-auto"><%= @article.lines&.join("\n") %></pre>
+</div>

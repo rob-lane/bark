@@ -6,6 +6,12 @@ Rails.application.routes.draw do
 
   resources :posts
   resource :user_profile, only: %i[show edit update]
+
+  namespace :nntp do
+    resources :groups, only: %i[index show], param: :name, constraints: { name: /[^\/]+/ } do
+      resources :articles, only: %i[index show], param: :number
+    end
+  end
   devise_for :users
   get "home/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

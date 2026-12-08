@@ -34,6 +34,11 @@
             </li>
             <% if user_signed_in? %>
               <li>
+                <%= link_to "Usenet", nntp_groups_path, class: "text-sm font-medium hover:underline" %>
+              </li>
+            <% end %>
+            <% if user_signed_in? %>
+              <li>
                 <%= link_to "Profile", user_profile_path, class: "text-sm font-medium hover:underline" %>
               </li>
             <% end %>

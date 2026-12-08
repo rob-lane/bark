@@ -21,6 +21,8 @@ gem "tailwindcss-rails"
 
 gem "pagy"
 
+gem "shiny_nntp", ">= 0.1.0"
+
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
 
@@ -54,6 +56,8 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
   gem "letter_opener"
+
+  gem "dotenv"
 end
 
 group :test do

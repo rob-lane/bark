@@ -5,7 +5,7 @@ module Nntp
     before_action :set_group_name
 
     def index
-      @page = [params[:page].to_i, 1].max
+      @page = [ params[:page].to_i, 1 ].max
 
       Nntp::Client.with_session do |session|
         @group = session.group(@group_name)
@@ -15,9 +15,9 @@ module Nntp
 
         @articles = if low
                       Nntp::Overview.fetch(session, @group, low..high).reverse
-                    else
+        else
                       []
-                    end
+        end
       end
     end
 
@@ -39,10 +39,10 @@ module Nntp
 
     def article_range_for_page(group, page)
       high = group.max_id - (page - 1) * ARTICLES_PER_PAGE
-      return [nil, nil] if high < group.min_id
+      return [ nil, nil ] if high < group.min_id
 
-      low = [group.min_id, high - ARTICLES_PER_PAGE + 1].max
-      [low, high]
+      low = [ group.min_id, high - ARTICLES_PER_PAGE + 1 ].max
+      [ low, high ]
     end
   end
 end

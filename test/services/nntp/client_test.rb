@@ -27,7 +27,7 @@ class Nntp::ClientTest < ActiveSupport::TestCase
   end
 
   test "wraps protocol errors" do
-    socket = FakeNntpSocket.new(["500 Failure"])
+    socket = FakeNntpSocket.new([ "500 Failure" ])
     connection = ShinyNntp::Connection.new(socket: socket)
 
     stub_class_method(Nntp::ConnectionFactory, :build, ->(**) { connection }) do

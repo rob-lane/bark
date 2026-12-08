@@ -1,0 +1,16 @@
+<% content_for :title, @group.name %>
+
+<div class="w-full">
+  <p class="mb-4">
+    <%= link_to "← All groups", nntp_groups_path, class: "text-sm font-medium hover:underline" %>
+  </p>
+
+  <h1 class="font-bold text-4xl mb-2"><%= @group.name %></h1>
+
+  <p class="text-sm text-gray-700 mb-1"><strong>Estimated articles:</strong> <%= @group.article_count %></p>
+  <p class="text-sm text-gray-700 mb-8"><strong>Article numbers:</strong> <%= @group.min_id %> – <%= @group.max_id %></p>
+
+  <%= link_to "Browse articles",
+      nntp_group_articles_path(group_name: @group.name),
+      class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+</div>

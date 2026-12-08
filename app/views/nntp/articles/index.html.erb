@@ -1,0 +1,53 @@
+<% content_for :title, "#{@group.name} articles" %>
+
+<div class="w-full">
+  <p class="mb-4 text-sm">
+    <%= link_to "← #{@group.name}", nntp_group_path(name: @group.name), class: "font-medium hover:underline" %>
+  </p>
+
+  <h1 class="font-bold text-3xl mb-5"><%= @group.name %></h1>
+
+  <% if @articles.empty? %>
+    <p class="text-gray-600">No articles in this range.</p>
+  <% else %>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead>
+          <tr>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">#</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Subject</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">From</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-semibold">Date</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% @articles.each do |article| %>
+            <tr>
+              <td class="px-4 py-3 text-sm whitespace-nowrap"><%= article.number %></td>
+              <td class="px-4 py-3 text-sm">
+                <%= link_to article.subject.presence || "(no subject)",
+                    nntp_group_article_path(group_name: @group.name, number: article.number),
+                    class: "font-medium hover:underline" %>
+              </td>
+              <td class="px-4 py-3 text-sm"><%= article.from %></td>
+              <td class="px-4 py-3 text-sm whitespace-nowrap"><%= article.date %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <nav class="mt-6 flex items-center gap-4 text-sm">
+    <% if @has_newer %>
+      <%= link_to "Newer",
+          nntp_group_articles_path(group_name: @group.name, page: @page - 1),
+          class: "font-medium hover:underline" %>
+    <% end %>
+    <% if @has_older %>
+      <%= link_to "Older",
+          nntp_group_articles_path(group_name: @group.name, page: @page + 1),
+          class: "font-medium hover:underline" %>
+    <% end %>
+  </nav>
+</div>

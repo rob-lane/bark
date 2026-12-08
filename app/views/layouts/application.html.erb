@@ -29,6 +29,9 @@
                 <%= link_to "Dashboard", admin_dashboard_path, class: "text-sm font-medium hover:underline" %>
               </li>
             <% end %>
+            <li>
+              <%= link_to "Posts", posts_path, class: "text-sm font-medium hover:underline" %>
+            </li>
             <% if user_signed_in? %>
               <li>
                 <%= link_to "Profile", user_profile_path, class: "text-sm font-medium hover:underline" %>
